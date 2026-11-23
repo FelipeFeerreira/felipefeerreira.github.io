@@ -24,10 +24,10 @@
   .bar{flex:1;height:8px;background:#1c2230;border-radius:99px;overflow:hidden;min-width:60px}
   .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
   .pct{font:600 13px var(--mono);color:var(--dim);min-width:104px;text-align:right}
-  .reset{font:12px var(--mono);background:transparent;color:var(--dim);border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer}
+  .reset{font:12px var(--mono);background:transparent;color:var(--dim);border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
   .reset:hover{color:var(--txt);border-color:var(--accent)}
   .hero{padding:52px 0 26px;border-bottom:1px solid var(--line)}
-  h1{font-size:clamp(27px,4.1vw,43px);line-height:1.14;margin:0 0 14px;letter-spacing:-.02em}
+  h1{font-size:clamp(30px,4.1vw,48px);line-height:1.12;margin:0 0 14px;letter-spacing:-.02em}
   h1 em{font-style:normal;color:var(--accent)}
   .lead{color:var(--dim);max-width:72ch;margin:0 0 20px}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -35,7 +35,7 @@
   .t-sabe{color:#3fb950;border:1px solid #1e4b2c;background:#0d1f14}
   .t-parc{color:#d29922;border:1px solid #4d3a14;background:#231a08}
   nav.toc{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0}
-  nav.toc a{font:13px var(--mono);text-decoration:none;color:var(--dim);border:1px solid var(--line);padding:6px 10px;border-radius:8px;background:var(--card)}
+  nav.toc a{font:13px var(--mono);text-decoration:none;color:var(--dim);border:1px solid var(--line);padding:6px 10px;border-radius:8px;background:var(--card);min-height:44px;display:inline-flex;align-items:center}
   nav.toc a:hover{color:var(--txt);border-color:var(--accent)}
   section{padding:32px 0 8px}
   .fase-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
@@ -67,6 +67,8 @@
   .body{padding:0 15px 16px;border-top:1px solid var(--line);margin-top:2px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:13px}
   @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  /* 320-420 px: a barra do cabecalho estourava a viewport (383 px medidos); a barra de progresso desce uma linha */
+  @media(max-width:420px){.hrow{flex-wrap:wrap;row-gap:8px}.bar{order:5;flex-basis:100%}.pct{order:6;min-width:auto}}
   .body h4{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:0 0 7px}
   .body ul{margin:0;padding-left:17px}
   .body li{margin:3px 0;font-size:14.5px}
