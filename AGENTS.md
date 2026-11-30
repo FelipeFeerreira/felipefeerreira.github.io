@@ -1,90 +1,81 @@
 # site-pessoal — instruções para quem mexer aqui
 
-Site de currículo do Felipe Ferreira dos Reis. HTML + CSS puro, **sem build, sem framework, sem dependência**: três arquivos na raiz (`index.html` PT, `en.html` EN, `style.css`) e uma página interna (`roadmap-games/index.html`, com CSS próprio embutido).
+Site de portfólio do Felipe Ferreira dos Reis. HTML + CSS puro, **sem build, sem framework, sem dependência**: `index.html` (PT), `en.html` (EN), `style.css`, a página interna `roadmap-games/` (CSS próprio embutido) e `shots/` com os prints dos projetos.
 
-## Padrão obrigatório
+Publicado em **https://felipefeerreira.github.io/** (branch `main`). Em 30/11/2026 o Felipe autorizou publicar o portfólio novo.
 
-Seguir [padrao-de-vitrine.md](../../Documents/FelipeBrain/30-Projetos/portfolio/padrao-de-vitrine.md) (`/home/emporio-ferreira/Documents/FelipeBrain/30-Projetos/portfolio/padrao-de-vitrine.md`). Resumo que vale aqui: corpo 16 px, h1 48 px no desktop e 30 px no celular, alvo de toque 44×44 px, contraste ≥ 4,5:1, uma cor de ação só, zero overflow horizontal a 390 e 1280 px.
+## Estrutura da home (decidida em 30/11/2026)
 
-## Referência visual
+Pedido dele: "site bonito, com tema de games, tipo o site do guselect mas mais profissional".
 
-**https://brittanychiang.com/** — medida em 23/11/2026 com Chrome headless, não copiada de memória:
+Referência medida em guselect.com (30/11/2026), só a **estrutura** — nada de texto, imagem ou marca de terceiro:
 
-| O que copiar | Número medido |
+| O que a referência faz | O que este site faz |
 |---|---|
-| h1 no desktop (1280) | 48 px |
-| h1 no celular (390) | 36 px |
-| corpo | 16 px |
-| largura da página | 1280 px, com conteúdo útil de 1184 px |
-| cor de ação | só em link e CTA; título e tagline neutros |
+| Home em grade de cards grandes de projeto, cada um com print, nome, uma linha e botão de ação | `.projgrid` com 8 `.pcard`, print 16:10 (`shots/*.webp`), nome, uma linha, tags e link de demo e/ou repositório |
+| Faixa "About" com números verificáveis e lista de papéis | seção `#construo` com quatro `.stat`: 6.964 vendas, 170+ testes, 561 checagens, 192 fps |
+| Tom gamer sóbrio, sem hype e sem newsletter inventada | mesmo tom; nenhum número, prêmio ou depoimento sem fonte |
 
-**Não copiar:** o layout de duas colunas com barra lateral fixa, o tema escuro como padrão, as animações de entrada e o efeito de luz que segue o mouse. Este site é uma coluna, tema claro, sem JavaScript.
+## Escala em números (medida em 30/11/2026 com `tools/measure.mjs`)
 
-## Números reais deste site (medidos em 23/11/2026, pós-correção)
+| Medida | 320 px | 390 px | 1280 px |
+|---|---|---|---|
+| h1 | 30 px | 30 px | 48 px |
+| h2 | 18 px | 18 px | 18 px |
+| corpo | 16 px | 16 px | 16 px |
+| largura do conteúdo (`.wrap`, `--wrap: 72rem`) | 320 px | 390 px | 1152 px |
+| overflow horizontal | 0 | 0 | 0 |
+| menor alvo de toque | 45×44 px (link de idioma) | idem | idem |
+| alvos abaixo de 44 px | 0 | 0 | 0 |
 
-| Medida | 390 px | 1280 px |
-|---|---|---|
-| h1 | 30 px | 48 px |
-| corpo | 16 px | 16 px |
-| razão h1 / corpo | 1,88× | 3,0× |
-| largura do conteúdo (`.wrap`) | 390 px (full) | 608 px (`--wrap: 38rem`) |
-| altura do hero | 505 px | 401 px |
-| menor alvo de toque | 44×44 px (link de idioma) | 44×44 px |
-| overflow horizontal | 0 | 0 |
+Grade: 1 coluna abaixo de 44 rem, 2 colunas de 44 a 64 rem, 3 colunas a partir de 64 rem.
 
-Medido com `tools/measure.mjs` em 23/11/2026 depois das correções: overflow horizontal 0 também a 320 px, nas três páginas (PT, EN, roadmap).
+`--wrap` passou de 38 rem para 72 rem em 30/11/2026 porque a home virou grade de projetos com print. A página `roadmap-games/` continua com largura própria.
 
-O conteúdo é deliberadamente estreito (38 rem): é um currículo de uma coluna, não uma vitrine de portfólio larga. Não alargar sem pedido.
+## Imagens dos projetos
 
-## Paleta e fontes (as reais, de `style.css`)
+- Um `.webp` por projeto em `shots/`, **800×500 (16:10)**, ≤150 KB, gerado de print real do site ou do repositório: Chrome headless a 1280 px de largura e conversão por `ffmpeg -c:v libwebp`.
+- Nunca usar imagem de anúncio, banco de imagem ou print de terceiro. Print de repositório do GitHub é permitido porque é página do próprio projeto.
+- Projeto sem print utilizável não entra na grade até ter um.
+
+## Paleta e fontes
 
 Variáveis em `:root`, nunca hex solto no HTML:
 
 | Variável | Claro | Escuro (`prefers-color-scheme: dark`) |
 |---|---|---|
 | `--bg` | `#ffffff` | `#0e1116` |
-| `--ink` (texto) | `#12161c` | `#eef2f7` |
-| `--muted` (secundário) | `#55606d` | `#9fb0c3` |
-| `--line` (borda) | `#e2e8ef` | `#232c38` |
+| `--ink` | `#12161c` | `#eef2f7` |
+| `--muted` | `#55606d` | `#9fb0c3` |
+| `--line` | `#e2e8ef` | `#232c38` |
 | `--accent` (ação) | `#0b5cad` | `#6bb0ff` |
 | `--card` / `--card-line` | `#f7f9fc` / `#cfd8e3` | `#151b24` / `#2b3644` |
 
-Contraste conferido: `--ink` 18,15:1 e `--muted` 6,4:1 sobre `--bg` claro; `--accent` 6,67:1. O `--accent` só vai em botão, link e foco — título e tagline ficam em `--ink`.
+Fontes: `system-ui` no corpo e `ui-monospace` nas tags. Sem fonte externa, sem `@font-face`.
 
-Fontes: `system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif` (corpo) e `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace` (tags). Nada de fonte externa, nada de `@font-face` — o site abre offline.
+## Currículos servidos pelo site
 
-A página `roadmap-games` tem paleta própria embutida (`--bg:#0d1117`, `--accent:#57c7ff`), escura por decisão dela. Não unificar com a home.
+| Arquivo | Fonte | Regra |
+|---|---|---|
+| `felipe-ferreira-cv.pdf` | `Shared/curriculo/src/cv-pt.html` | 1 página A4; e-mail **fe.ferreiradosreis@gmail.com** |
+| `felipe-ferreira-cv-en.pdf` | `Shared/curriculo/src/cv-en.html` | idem |
 
-## Build
+Gerar com `google-chrome --headless --no-pdf-header-footer --print-to-pdf`. Conferir sempre com `pdfinfo` (1 página) e `pdftotext | grep @` (o `fe.`, zero `777`).
 
-Não tem. Abrir `index.html` no navegador é o "build". Não introduzir bundler, npm ou CDN sem pedido.
+## Build e medição
 
-## Print e medição
-
-Print do antes/depois, sempre nas duas larguras:
-
-```bash
-cd ~/orca/site-pessoal
-google-chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 \
-  --window-size=390,844 --screenshot=/tmp/opencode/print-390.png file://$PWD/index.html
-google-chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 \
-  --window-size=1280,900 --screenshot=/tmp/opencode/print-1280.png file://$PWD/index.html
-```
-
-Medição em número (fonte do tamanho real computado, alvo de toque, contraste e overflow):
+Não tem build. Abrir `index.html` é o "build".
 
 ```bash
-node tools/measure.mjs file://$PWD/index.html antes
-node tools/measure.mjs file://$PWD/roadmap-games/index.html antes-interna
+node tools/measure.mjs "file://$PWD/index.html" depois
+google-chrome --headless=new --hide-scrollbars --window-size=390,844 --screenshot=print-390.png "file://$PWD/index.html"
 ```
-
-O script imprime JSON com `bodyFont`, `h1Font`, `contentWidth`, `heroHeight`, `smallestTarget`, `targetsBelow44`, `samples` (contraste) e `overflow`, e grava os PNGs em `/tmp/opencode/shots/`.
-
-Prints aprovados ficam em `/home/emporio-ferreira/Documents/FelipeBrain/30-Projetos/portfolio/auditoria-site-2026-11-23/`.
 
 ## Regras duras
 
-- **Não publicar, não dar push no `main`.** Publicação é decisão do Felipe (pergunta 134). Trabalhar em branch, entregar print e número.
-- Não alterar o CV (`felipe-ferreira-cv.pdf`) nem dados de formação/experiência sem ordem: data e duração saem do CV aprovado, nunca de dedução.
-- Não mexer no repo de peças (é do Trabaiador) nem em `retail-pos-*` (privados, contêm dado da loja).
-- Relatório sem print e sem número não é entrega.
+- E-mail oficial é **fe.ferreiradosreis@gmail.com**. Qualquer outro é erro.
+- Não inventar projeto, número, cliente, prêmio ou depoimento. Todo número da home sai de README, CV aprovado ou medição com data.
+- Link que não responde 200 sai da página no mesmo dia.
+- Não mexer em `retail-pos-*` (privados, contêm dado da loja) nem no repo de peças além do que o dono pedir.
+- Data e duração de experiência saem do CV aprovado, nunca de dedução.
+- Publicação: `main` é o que está no ar. Depois de publicar, conferir home 200, cada link de projeto 200 e o CV com o e-mail certo.

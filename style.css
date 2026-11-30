@@ -12,7 +12,7 @@
   --card: #f7f9fc;
   --card-line: #cfd8e3;
   --radius: 10px;
-  --wrap: 38rem;
+  --wrap: 72rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -145,4 +145,31 @@ footer { border-top: 1px solid var(--line); padding: 1.4rem 0 2.2rem; color: var
   .top, .actions, .lang { display: none; }
   body { font-size: 12px; }
   section { break-inside: avoid; }
+}
+
+/* grade de projetos com print (home nova, 30/11) */
+.projgrid { display: grid; gap: 1.15rem; grid-template-columns: 1fr; }
+.pcard {
+  border: 1px solid var(--card-line); border-radius: var(--radius);
+  background: var(--card); overflow: hidden; display: flex; flex-direction: column;
+}
+.pcard img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--card-line); background: var(--chip); }
+.pcard .body { padding: .95rem 1.05rem 1.05rem; display: flex; flex-direction: column; gap: .35rem; }
+.pcard h3 { font-size: 1.05rem; margin: 0; letter-spacing: -.01em; }
+.pcard p { margin: 0; font-size: .95rem; }
+.pcard .tags { margin: .1rem 0 0; }
+.pcard .links { display: flex; flex-wrap: wrap; gap: .8rem; font-size: .95rem; font-weight: 600; margin: .2rem 0 0; }
+.pcard .links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* provas medidas */
+.stats { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 0 0 1.2rem; }
+.stat { border: 1px solid var(--card-line); border-radius: var(--radius); background: var(--card); padding: .9rem 1rem; }
+.stat b { display: block; font-size: 1.7rem; line-height: 1.15; letter-spacing: -.02em; }
+.stat span { display: block; color: var(--muted); font-size: .9rem; margin-top: .2rem; }
+
+@media (min-width: 44rem) {
+  .projgrid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 64rem) {
+  .projgrid { grid-template-columns: 1fr 1fr 1fr; }
 }
