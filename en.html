@@ -3,177 +3,196 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Felipe Ferreira dos Reis — portfolio</title>
-<link rel="stylesheet" href="style.css">
+<title>Felipe Ferreira dos Reis — Full-Stack Developer</title>
+<meta name="description" content="Full-stack developer: a point of sale used daily in a store, web products with demos and my own C++20/OpenGL game engine.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="style.css?v=3">
 <link rel="alternate" hreflang="pt-BR" href="index.html">
 </head>
 <body>
 
 <div class="top">
   <div class="wrap">
-    <span class="name">Felipe Ferreira dos Reis</span>
-    <nav class="lang" aria-label="Language">
-      <a href="index.html" hreflang="pt-BR">PT</a>
-      <span aria-current="true">EN</span>
-    </nav>
+    <nav class="menu" aria-label="Sections"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <nav class="lang" aria-label="Language"><span aria-current="true">EN</span><a href="index.html" hreflang="pt-BR">PT</a></nav>
   </div>
 </div>
 
 <header class="hero wrap">
-  <h1>Felipe Ferreira dos Reis</h1>
-  <p class="headline">Gameplay and full stack programmer — C++/Unreal/OpenGL and web products running in production</p>
-  <p class="meta">Salto, São Paulo, Brazil · remote (UTC-3) · open to relocation with visa sponsorship</p>
-  <div class="actions">
-    <a class="btn primary" href="felipe-ferreira-cv-en.pdf" download>CV in English (PDF)</a>
-    <a class="btn ghost" href="felipe-ferreira-cv.pdf" download>CV em português (PDF)</a>
-    <a class="btn ghost" href="https://github.com/FelipeFeerreira">GitHub</a>
+  <div class="panel">
+    <h1>Felipe Ferreira dos Reis</h1>
+    <p class="role">Full-Stack Developer</p>
+    <p class="headline">I ship the whole system — database, API, UI and day-to-day operation — and I write my own game engine in C++.</p>
+    <div class="actions">
+      <a class="btn primary" href="felipe-ferreira-cv-en.pdf" download>CV in English (PDF)</a>
+      <a class="btn ghost" href="felipe-ferreira-cv.pdf" download>CV em português (PDF)</a>
+      <a class="btn ghost" href="https://github.com/FelipeFeerreira">GitHub</a>
+    </div>
   </div>
 </header>
 
 <main>
 
+  <section class="wrap proofs" aria-label="The work in numbers">
+    <ul class="stats">
+      <li><b>6,964</b><span>sales recorded on the POS the store runs on</span></li>
+      <li><b>170+</b><span>automated tests in that POS’s CI</span></li>
+      <li><b>561</b><span>logic checks passing in the engine</span></li>
+      <li><b>173 fps</b><span>engine 3D demo at 1080p*</span></li>
+    </ul>
+    <p class="note">* Median of 5 runs on 30 Nov 2026 on an Intel UHD 630, rendering off-screen (no vsync cap); range 171–180 fps. The public POS case study is an earlier snapshot and shows lower numbers.</p>
+  </section>
+
   <section class="wrap" id="projects">
     <h2>Projects</h2>
     <div class="projgrid">
-
       <article class="pcard">
-        <a href="https://github.com/FelipeFeerreira/engine"><img src="shots/engine.webp" width="800" height="500" alt="Repository of the C++20 engine on OpenGL 4.6" loading="lazy"></a>
+        <img src="shots/engine.webp" width="800" height="500" alt="Frame of the 3D demo running on the engine" loading="lazy">
         <div class="body">
-          <h3>Game engine — C++20 / OpenGL 4.6</h3>
-          <p>2D and 3D renderer with shadow map, glTF loader, editor with hierarchy, gizmo and undo, and a playable Pong built only with it.</p>
-          <ul class="tags"><li>C++20</li><li>OpenGL</li><li>SDL3</li><li>ImGui</li></ul>
-          <p class="links"><a href="https://github.com/FelipeFeerreira/engine">Repository →</a></p>
+          <h3>My own game engine</h3>
+          <p>2D and 3D renderer with shadows, glTF loader and an editor with gizmo and undo.</p>
+          <p class="proof">Proves: a playable Pong built only on it; 561 logic and 208 OpenGL checks passing.</p>
+          <ul class="tags"><li>C++20</li><li>OpenGL 4.6</li><li>SDL3</li><li>ImGui</li></ul>
+          <div class="links">
+          <a class="btn primary" href="https://github.com/FelipeFeerreira/engine/releases/tag/v0.1" aria-label="My own game engine: Release v0.1">Release v0.1</a>
+          <a class="btn ghost" href="https://github.com/FelipeFeerreira/engine" aria-label="My own game engine: Repository">Repository</a>
+          </div>
         </div>
       </article>
-
       <article class="pcard">
-        <a href="https://github.com/FelipeFeerreira/retail-pos-case-study"><img src="shots/retail-pos.webp" width="800" height="500" alt="Case study of the family store point of sale" loading="lazy"></a>
+        <img src="shots/retail-pos.webp" width="800" height="500" alt="Checkout screen on a demo instance with fictional data" loading="lazy">
         <div class="body">
-          <h3>Retail POS — point of sale in production</h3>
-          <p>The system my family's store uses every day: sales, stock, store credit and cash closing. 6,964 sales recorded.</p>
-          <ul class="tags"><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>React</li></ul>
-          <p class="links"><a href="https://github.com/FelipeFeerreira/retail-pos-case-study">Case study →</a></p>
+          <h3>Retail POS</h3>
+          <p>The point of sale my family’s store uses every day: sales, stock, store credit and cash.</p>
+          <p class="proof">Proves: software in real use. Private code; the screenshot is a demo with fictional data.</p>
+          <ul class="tags"><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>React</li><li>Python</li></ul>
+          <div class="links">
+          <a class="btn primary" href="https://github.com/FelipeFeerreira/retail-pos-case-study" aria-label="Retail POS: Case study">Case study</a>
+          </div>
         </div>
       </article>
-
       <article class="pcard">
-        <a href="https://felipefeerreira.github.io/auto-pecas-ferreira/"><img src="shots/auto-pecas.webp" width="800" height="500" alt="Auto Peças Ferreira auto parts catalogue" loading="lazy"></a>
+        <img src="shots/auto-pecas.webp" width="800" height="500" alt="Home page of the auto parts catalogue" loading="lazy">
         <div class="body">
-          <h3>Auto Peças Ferreira — parts catalogue</h3>
-          <p>Catalogue with 20 auto parts, licence-credited photos and product pages generated from a data file, no database.</p>
+          <h3>Auto Peças Ferreira</h3>
+          <p>Auto parts catalogue with 20 products, search and quote requests (in Portuguese).</p>
+          <p class="proof">Proves: product pages generated from a data file, with no database.</p>
           <ul class="tags"><li>HTML</li><li>JavaScript</li><li>CSS</li><li>Python</li></ul>
-          <p class="links"><a href="https://felipefeerreira.github.io/auto-pecas-ferreira/">Live site →</a></p>
+          <div class="links">
+          <a class="btn primary" href="https://felipefeerreira.github.io/auto-pecas-ferreira/" aria-label="Auto Peças Ferreira: Live site">Live site</a>
+          <a class="btn ghost" href="https://github.com/FelipeFeerreira/auto-pecas-ferreira" aria-label="Auto Peças Ferreira: Repository">Repository</a>
+          </div>
         </div>
       </article>
-
       <article class="pcard">
-        <a href="https://felipefeerreira.github.io/verdikt-demo/"><img src="shots/verdikt.webp" width="800" height="500" alt="Verdikt catalogue demo with ratings" loading="lazy"></a>
+        <img src="shots/verdikt.webp" width="800" height="500" alt="Verdikt catalogue demo with 9 titles" loading="lazy">
         <div class="body">
-          <h3>Verdikt — catalogue with ratings</h3>
-          <p>Series, films, anime, games, manga and books with a rating per title; static read-only demo with 9 titles and a filter by type.</p>
+          <h3>Verdikt</h3>
+          <p>Catalogue of series, films, games and books with a score per title.</p>
+          <p class="proof">Proves: read-only demo with 9 titles and type filter; demo scores are labelled.</p>
           <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-          <p class="links"><a href="https://felipefeerreira.github.io/verdikt-demo/">Demo →</a> · <a href="https://github.com/FelipeFeerreira/verdikt-demo">Repository →</a></p>
+          <div class="links">
+          <a class="btn primary" href="https://felipefeerreira.github.io/verdikt-demo/" aria-label="Verdikt: Demo">Demo</a>
+          <a class="btn ghost" href="https://github.com/FelipeFeerreira/verdikt-demo" aria-label="Verdikt: Repository">Repository</a>
+          </div>
         </div>
       </article>
-
       <article class="pcard">
-        <a href="https://github.com/FelipeFeerreira/agentdesk-ai"><img src="shots/agentdesk.webp" width="800" height="500" alt="AgentDesk AI repository" loading="lazy"></a>
+        <img src="shots/agentdesk.webp" width="800" height="500" alt="AgentDesk dashboard in demo mode" loading="lazy">
         <div class="body">
-          <h3>AgentDesk AI — support with agents</h3>
-          <p>AI agents with tool calling, retrieval over the client's own data, CRM sync and WhatsApp and web channels.</p>
-          <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Node</li><li>PostgreSQL</li></ul>
-          <p class="links"><a href="https://github.com/FelipeFeerreira/agentdesk-ai">Repository →</a></p>
+          <h3>AgentDesk AI</h3>
+          <p>Customer support with AI agents: tool calling, knowledge base and CRM.</p>
+          <p class="proof">Proves: human escalation and execution logs. Integrations are simulated in the local demo.</p>
+          <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li></ul>
+          <div class="links">
+          <a class="btn primary" href="https://github.com/FelipeFeerreira/agentdesk-ai" aria-label="AgentDesk AI: Repository">Repository</a>
+          </div>
         </div>
       </article>
-
       <article class="pcard">
-        <a href="https://rastro-publico.vercel.app"><img src="shots/rastro.webp" width="800" height="500" alt="Rastro Público demo, search over municipal spending" loading="lazy"></a>
+        <img src="shots/rastro.webp" width="800" height="500" alt="Rastro Público home page" loading="lazy">
         <div class="body">
-          <h3>Rastro Público — municipal spending</h3>
-          <p>Natural-language search over public municipal spending, dashboards and an audit engine that flags anomalies for human review.</p>
-          <ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Next.js</li></ul>
-          <p class="links"><a href="https://rastro-publico.vercel.app">Demo →</a></p>
+          <h3>Rastro Público</h3>
+          <p>Public-data search where every statement links back to its original source.</p>
+          <p class="proof">Proves: Python API, spending dashboards and audit for human review. Demo shows a sample catalogue.</p>
+          <ul class="tags"><li>FastAPI</li><li>Next.js</li><li>PostgreSQL</li><li>Docker</li></ul>
+          <div class="links">
+          <a class="btn primary" href="https://rastro-publico.vercel.app" aria-label="Rastro Público: Demo">Demo</a>
+          <a class="btn ghost" href="https://github.com/FelipeFeerreira/rastro-publico" aria-label="Rastro Público: Repository">Repository</a>
+          </div>
         </div>
       </article>
-
       <article class="pcard">
-        <a href="https://vertice-realty.vercel.app"><img src="shots/vertice.webp" width="800" height="500" alt="Vertice Realty real estate platform demo" loading="lazy"></a>
+        <img src="shots/vertice.webp" width="800" height="500" alt="Home page of the fictional Vertice agency" loading="lazy">
         <div class="body">
-          <h3>Vertice Realty — real estate with CRM</h3>
-          <p>Conversational lead qualification, property matching, visit scheduling and the agent's CRM.</p>
-          <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li></ul>
-          <p class="links"><a href="https://vertice-realty.vercel.app">Demo →</a></p>
+          <h3>Vertice Realty</h3>
+          <p>Fictional real-estate agency (portfolio project) with search, guided concierge and CRM.</p>
+          <p class="proof">Proves: rule-based lead qualification and booking without double slots.</p>
+          <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Prisma</li><li>PostgreSQL</li></ul>
+          <div class="links">
+          <a class="btn primary" href="https://vertice-realty.vercel.app" aria-label="Vertice Realty: Demo">Demo</a>
+          <a class="btn ghost" href="https://github.com/FelipeFeerreira/vertice-realty" aria-label="Vertice Realty: Repository">Repository</a>
+          </div>
         </div>
       </article>
-
       <article class="pcard">
-        <a href="https://bloom-wellnessdefinitive.vercel.app"><img src="shots/bloom.webp" width="800" height="500" alt="Bloom Wellness clinic booking demo" loading="lazy"></a>
+        <img src="shots/bloom.webp" width="800" height="500" alt="Home page of the fictional Bloom clinic" loading="lazy">
         <div class="body">
-          <h3>Bloom Wellness — clinic booking</h3>
-          <p>Real availability, confirmation email, an owner alert on WhatsApp and a CRM entry created from a private dashboard.</p>
-          <ul class="tags"><li>Next.js</li><li>PostgreSQL</li><li>Prisma</li></ul>
-          <p class="links"><a href="https://bloom-wellnessdefinitive.vercel.app">Demo →</a></p>
+          <h3>Bloom Wellness</h3>
+          <p>Site for a fictional clinic (portfolio project) with booking and a lead dashboard.</p>
+          <p class="proof">Proves: live time slots and a tracker with the status of each automation.</p>
+          <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li></ul>
+          <div class="links">
+          <a class="btn primary" href="https://bloom-wellnessdefinitive.vercel.app" aria-label="Bloom Wellness: Demo">Demo</a>
+          <a class="btn ghost" href="https://github.com/FelipeFeerreira/bloom-wellness" aria-label="Bloom Wellness: Repository">Repository</a>
+          </div>
         </div>
       </article>
-
     </div>
   </section>
 
-  <section class="wrap" id="what">
-    <h2>What I build</h2>
-    <div class="stats">
-      <div class="stat"><b>6,964</b><span>sales recorded in the POS running in a real store since Feb 2026</span></div>
-      <div class="stat"><b>170+</b><span>automated tests green in CI (GitHub Actions) on that system</span></div>
-      <div class="stat"><b>561</b><span>logic checks passing in my own C++20/OpenGL engine</span></div>
-      <div class="stat"><b>192 fps</b><span>engine demo at 1080p, measured offscreen with glFinish</span></div>
+  <section class="wrap" id="about">
+    <h2>About me</h2>
+    <div class="about">
+      <p>I started working with software in 2021 at Pop One Mobilidade: I built screens and the booking flow of its React Native app and ran the internal system.</p>
+      <p>At JCW Assistance (Nov 2022 – Mar 2024) I was a junior full-stack developer and technical support; I built the platform that took driver payment calculation out of spreadsheets. In 2025 I worked at PepsiCo, July to September, in supply planning.</p>
+      <p>Today I maintain the point of sale my family’s store uses every day. On the games side, I write an engine in C++ and make personal projects in Unreal and Unity.</p>
     </div>
-    <p class="lede">I work end to end: data model, API, screen and the operation that uses the system every day. On the POS that included migrating a single SQLite database to PostgreSQL with the store open and serving customers at the counter while it ran.</p>
-    <p class="lede">In the engine, what exists: SDL3 platform layer, 2D and 3D renderer with a 1024×1024 shadow map, glTF loader (gltf and glb), editor with gizmo, undo/redo, multi-select and play-in-editor. The 200+ draw calls bench target is met; the demo's 3D scene has 6 calls.</p>
+    <dl class="facts">
+      <div><dt>Education</dt><dd>Control and Automation Engineering at IFSP (in progress) · Technical Diploma in Systems Development, ETEC (2019–2021)</dd></div>
+      <div><dt>Languages</dt><dd>Portuguese native · professional English and Spanish</dd></div>
+    </dl>
   </section>
 
-  <section class="wrap" id="experience">
-    <h2>Experience</h2>
-    <div class="job">
-      <div class="head"><h3>PepsiCo · Supply Planning Analyst (Co-man / Co-packer)</h3><span class="when">Jul 2025 – Sep 2025</span></div>
-      <p>Daily portfolio of 3 product lines across co-manufacturers and co-packers, using SAP and advanced Excel.</p>
+  <section class="wrap">
+    <h2>Tools</h2>
+    <div class="toolgrid">
+      <div class="group"><h3>Web and systems</h3><ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Java / Spring Boot</li><li>Python</li></ul></div>
+      <div class="group"><h3>Games (personal projects)</h3><ul class="chips"><li>C++ / OpenGL</li><li>Unreal</li><li>Unity</li></ul></div>
+      <div class="group"><h3>Environment</h3><ul class="chips"><li>Git</li><li>Docker</li><li>Linux</li></ul></div>
     </div>
-    <div class="job">
-      <div class="head"><h3>JCW Assistance · Junior Full Stack Developer and Technical Support</h3><span class="when">Nov 2022 – Mar 2024</span></div>
-      <p>Internal platform in React/TypeScript/MongoDB that replaced the manual spreadsheet calculation of driver payments.</p>
-    </div>
-    <div class="job">
-      <div class="head"><h3>Pop One Mobilidade · Mobile Developer (React Native) and Operations Analyst</h3><span class="when">Nov 2021 – Sep 2022</span></div>
-      <p>React Native app for older users, plus running the internal system (promotions, fares, driver wallet, document checks).</p>
-    </div>
-  </section>
-
-  <section class="wrap edu" id="education">
-    <h2>Education and languages</h2>
-    <p><b>IFSP · Control and Automation Engineering</b> — in progress, expected Dec 2026</p>
-    <p><b>ETEC · Systems Development Technician</b> — completed, 2019–2021</p>
-    <p><b>Languages</b> — native Portuguese, professional English, professional Spanish</p>
-    <p><a href="roadmap-games/">Games study roadmap →</a></p>
+    <p class="more"><a href="roadmap-games/">My game dev study roadmap (in Portuguese) →</a></p>
   </section>
 
   <section class="wrap" id="contact">
     <h2>Contact</h2>
-    <ul>
-      <li>Email: <a href="mailto:fe.ferreiradosreis@gmail.com">fe.ferreiradosreis@gmail.com</a></li>
-      <li>GitHub: <a href="https://github.com/FelipeFeerreira">github.com/FelipeFeerreira</a></li>
-      <li>LinkedIn: <a href="https://linkedin.com/in/fefeerreira">linkedin.com/in/fefeerreira</a></li>
-      <li>Phone: +55 11 91336-2244</li>
-    </ul>
-    <div class="actions">
-      <a class="btn primary" href="felipe-ferreira-cv-en.pdf" download>CV in English (PDF)</a>
-      <a class="btn ghost" href="felipe-ferreira-cv.pdf" download>CV em português (PDF)</a>
+    <div class="panel contact">
+      <p class="place">Salto, São Paulo, Brazil · remote</p>
+      <ul>
+        <li><span>Email</span><a href="mailto:fe.ferreiradosreis@gmail.com">fe.ferreiradosreis@gmail.com</a></li>
+        <li><span>LinkedIn</span><a href="https://linkedin.com/in/fefeerreira">linkedin.com/in/fefeerreira</a></li>
+        <li><span>GitHub</span><a href="https://github.com/FelipeFeerreira">github.com/FelipeFeerreira</a></li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="felipe-ferreira-cv-en.pdf" download>CV in English (PDF)</a>
+        <a class="btn ghost" href="felipe-ferreira-cv.pdf" download>CV em português (PDF)</a>
+      </div>
     </div>
   </section>
 
 </main>
 
-<footer class="wrap">
-  <p class="meta">Felipe Ferreira dos Reis · 2026</p>
-</footer>
+<footer class="wrap"><p>Felipe Ferreira dos Reis · 2026</p></footer>
 
 </body>
 </html>
