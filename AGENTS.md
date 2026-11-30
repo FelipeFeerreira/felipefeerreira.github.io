@@ -37,14 +37,16 @@ Largura máxima `--wrap: 72rem`. Grade de projetos: 1 coluna abaixo de 44 rem, 2
 
 | Número | Fonte |
 |---|---|
-| 6.964 vendas, 170+ testes | CV aprovado; são pisos (o banco e a suíte já passaram disso). O estudo de caso público é retrato anterior, e a nota na página diz isso |
+| 7.190 vendas concluídas | `select status, count(*) from sales group by status` (somente leitura) no banco de produção em 30/11/2026 17:32: 7.190 `COMPLETED`, 9 canceladas fora da conta |
+| 171 testes de backend | GitHub Actions do `retail-pos-java`, run 45032683155 de 22/11/2026: 171, 0 falhas. Execuções de 25 a 27/11 falharam: conferir antes de atualizar o número |
+| 1.472.467 registros (Rastro) | tela `/gastos` no ar em 30/11/2026 |
 | 561 lógica / 208 OpenGL | `engine_tests` e `engine_gl_tests` rodados em 30/11/2026, 0 falhas |
 | 173 fps | `engine demo --headless 20000 --to-end --size 1920x1080`, build Release com GL, 5 execuções em 30/11/2026: 174,0 · 180,0 · 173,1 · 171,3 · 173,1 (mediana 173,1). Intel UHD 630, fora da tela. O `PORTFOLIO.md` da engine ainda cita 192 fps de uma medição antiga |
 | 20 produtos, 9 obras | contados nos sites no ar em 30/11/2026 |
 
 ## Imagens dos projetos
 
-- Um `.webp` por projeto em `shots/`, **800×500 (16:10)**, ≤150 KB, sempre do próprio projeto: print do site no ar ou captura publicada no repositório dele (engine: `docs/img/demo-jogando.png`; Retail POS: `docs/screenshots/01-caixa.png`, demo com dados fictícios; AgentDesk: `docs/screenshots/dashboard-overview-desktop.png`).
+- Um `.webp` por projeto em `shots/`, **800×500 (16:10)**, ≤150 KB, sempre do próprio projeto: print do site no ar ou captura publicada no repositório dele (engine: `docs/img/demo-jogando.png`; Retail POS: `docs/screenshots/01-caixa.png`, demo com dados fictícios; AgentDesk: `docs/screenshots/dashboard-overview-desktop.png`; Rastro: tela `/gastos`, a parte da demo que respondia com dados em 30/11/2026).
 - Nunca usar imagem de anúncio, banco de imagem ou print de terceiro. Preferir a tela do produto à página do repositório no GitHub.
 - Projeto sem print utilizável não entra na grade até ter um.
 
@@ -58,8 +60,8 @@ Fontes: `system-ui` no corpo; `ui-monospace` no cargo, nos números, nos rótulo
 
 | Arquivo | Fonte | Regra |
 |---|---|---|
-| `felipe-ferreira-cv.pdf` | `Shared/curriculo/src/cv-pt-site.html` = texto do CV de 88/100 no jobstep, só com o título do PDF neutro | 1 página A4; e-mail **fe.ferreiradosreis@gmail.com**; título sem nome de empresa-alvo |
-| `felipe-ferreira-cv-en.pdf` | cópia byte a byte de `FelipeBrain/10-Negocios/carreira/CV-Felipe-Ferreira-EN.pdf` | idem |
+| `felipe-ferreira-cv.pdf` | `Shared/curriculo/src/cv-pt-site.html`; este PDF mediu 88/100 no jobstep em 30/11/2026 | 1 página A4; e-mail **fe.ferreiradosreis@gmail.com**; título sem nome de empresa-alvo |
+| `felipe-ferreira-cv-en.pdf` | cópia byte a byte de `FelipeBrain/10-Negocios/carreira/CV-Felipe-Ferreira-EN.pdf` (85/100 em 30/11/2026) | idem |
 
 Gerar com `google-chrome --headless --no-pdf-header-footer --print-to-pdf`. Conferir sempre com `pdfinfo` (1 página, título) e `pdftotext | grep @`.
 

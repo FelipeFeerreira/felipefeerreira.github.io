@@ -35,12 +35,12 @@
 
   <section class="wrap proofs" aria-label="The work in numbers">
     <ul class="stats">
-      <li><b>6,964</b><span>sales recorded on the POS the store runs on</span></li>
-      <li><b>170+</b><span>automated tests in that POS’s CI</span></li>
+      <li><b>7,190</b><span>completed sales on the POS the store runs on</span></li>
+      <li><b>171</b><span>backend tests of that POS passing in CI</span></li>
       <li><b>561</b><span>logic checks passing in the engine</span></li>
       <li><b>173 fps</b><span>engine 3D demo at 1080p*</span></li>
     </ul>
-    <p class="note">* Median of 5 runs on 30 Nov 2026 on an Intel UHD 630, rendering off-screen (no vsync cap); range 171–180 fps. The public POS case study is an earlier snapshot and shows lower numbers.</p>
+    <p class="note">Sales: measured on the production database on 30 Nov 2026. Tests: CI run of 22 Nov 2026. The public case study still shows the 31 Oct snapshot. * Median of 5 runs on 30 Nov 2026 on an Intel UHD 630, rendering off-screen (no vsync cap); range 171–180 fps.</p>
   </section>
 
   <section class="wrap" id="projects">
@@ -51,7 +51,7 @@
         <div class="body">
           <h3>My own game engine</h3>
           <p>2D and 3D renderer with shadows, glTF loader and an editor with gizmo and undo.</p>
-          <p class="proof">Proves: a playable Pong built only on it; 561 logic and 208 OpenGL checks passing.</p>
+          <p class="proof">Proves: a playable Pong built only on it; 561 logic and 208 OpenGL checks passing on 30 Nov 2026.</p>
           <ul class="tags"><li>C++20</li><li>OpenGL 4.6</li><li>SDL3</li><li>ImGui</li></ul>
           <div class="links">
           <a class="btn primary" href="https://github.com/FelipeFeerreira/engine/releases/tag/v0.1" aria-label="My own game engine: Release v0.1">Release v0.1</a>
@@ -110,14 +110,14 @@
         </div>
       </article>
       <article class="pcard">
-        <img src="shots/rastro.webp" width="800" height="500" alt="Rastro Público home page" loading="lazy">
+        <img src="shots/rastro.webp" width="800" height="500" alt="Rastro Público spending panel" loading="lazy">
         <div class="body">
           <h3>Rastro Público</h3>
-          <p>Public-data search where every statement links back to its original source.</p>
-          <p class="proof">Proves: Python API, spending dashboards and audit for human review. Demo shows a sample catalogue.</p>
+          <p>Public spending panel: congressional expenses, campaign accounts, budget amendments and contracts.</p>
+          <p class="proof">Proves: 1,472,467 records published on the panel on 30 Nov 2026; Python API and PostgreSQL.</p>
           <ul class="tags"><li>FastAPI</li><li>Next.js</li><li>PostgreSQL</li><li>Docker</li></ul>
           <div class="links">
-          <a class="btn primary" href="https://rastro-publico.vercel.app" aria-label="Rastro Público: Demo">Demo</a>
+          <a class="btn primary" href="https://rastro-publico.vercel.app/gastos" aria-label="Rastro Público: Spending panel">Spending panel</a>
           <a class="btn ghost" href="https://github.com/FelipeFeerreira/rastro-publico" aria-label="Rastro Público: Repository">Repository</a>
           </div>
         </div>
