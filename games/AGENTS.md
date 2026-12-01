@@ -1,79 +1,68 @@
 # site-pessoal / games — instruções para quem mexer aqui
 
-Site de **jogos** do Felipe, separado do portfólio full stack. HTML + CSS puro, sem build, sem framework, sem dependência: `index.html` (EN, principal), `en.html` (cópia EN exigida pelo `tools/check-widths.mjs`, que mede `index.html` e `en.html`), `pt.html` (PT), `games.css`, `shots/`.
+Site de **jogos** do Felipe, separado do portfólio full stack. HTML + CSS puro, sem framework e sem dependência: `index.html` (EN, principal), `en.html` (cópia EN que o `tools/check-widths.mjs` mede), `pt.html` (PT), `games.css`, `fonts/`, `shots/`.
 
-Publicado em **https://felipefeerreira.github.io/games/** — pasta `games/` do repo `site-pessoal`, branch `main`. A raiz do repo (`index.html`, `en.html`, `style.css`) é o portfólio full stack e **não é tocada por este trabalho**.
+**Não editar os HTML à mão:** os três saem de `python3 -I tools/gerar-games.py`, para PT e EN terem sempre a mesma estrutura.
 
-## Temperatura: frame debug, sala escura (correção de 01/12/2026)
+Publicado em **https://felipefeerreira.github.io/games/** (pasta `games/` do repo `site-pessoal`, branch `main`). A raiz do repo (portfólio full stack) não é tocada por este trabalho.
 
-O Felipe corrigiu a primeira versão: *"o site de games ficou com a mesma cara do portfólio dev"*. A temperatura de cada site está em `OpenBot/Shared/design/AGENTS.md`, seção **"Temperatura por ramo"**.
+## Regra do Felipe (01/12/2026): a temperatura do site vem do assunto
 
-| Item | Valor | Por quê |
+*"O estilo do site de veterinária combina com veterinária, agora o de games não combina com games."* **Clínica acolhedora para clínica; sala escura e HUD para games.** Não basta trocar a cor da mesma farda: mudam a estrutura, a letra do título e o jeito de mostrar o trabalho. Antes de reaproveitar o esqueleto de outro site, perguntar se ele serve ao assunto.
+
+| Item | Games (aqui) | Contraexemplo: clínica |
 |---|---|---|
-| Base | `#0b0b0c` (`--bg`), faixas `#101012` e `#15161a` | sala escura; o oposto do papel quente `#f3efe6` do portfólio |
-| Acento único | `#8ef0a8` fósforo | verde de instrumento, não decoração; nenhum vestígio do carimbo `#cf3f2a` |
-| Display | Space Grotesk 700/500 | mesma família do sistema, só título e nome |
-| Corpo | **IBM Plex Mono 400** | mono domina: lede, fichas, rótulos, links, rodapé |
-| Raio | 0 | igual em todos os sites |
-| Motivo | painel de frame debug | cabeçalho de painel, linhas com pontilhado, medidor em fio, `$ ./engine …` no hero |
-| Grade | fio de 1px a 72 px, `rgba(236,238,233,.045)` | referência de terminal; traço sólido, sem gradiente de cor |
+| Base | `#0d0f12` e `#14181d` em faixas alternadas | creme `#fbf7f0` |
+| Acento único | `#8ef0a8` fósforo | verde-sálvia `#2f6b52` |
+| Título e número | Barlow Condensed 700, CAIXA ALTA; nome até 8,5rem, placar até 6,5rem | Fraunces |
+| Texto corrido | fonte do sistema 17 px | — |
+| Dado (versão, fps, teste, tag, rótulo) | IBM Plex Mono, mínimo 13 px | Plex Mono só no dado |
+| Raio / sombra | 0 / nenhuma; fio de 1 px | 12 px permitido |
+| Linguagem | placar, fases numeradas, painel de frame debug com cantos de HUD, grade e varredura | ficha de atendimento |
 
-Proibido aqui: papel creme, `#cf3f2a`, sombra, gradiente de cor, segundo acento, ícone de emoji.
+O `OpenBot/Shared/design/AGENTS.md` ainda lista Space Grotesk para games; a direção de 01/12 à tarde (condensada) é a que está aqui.
 
-## Contraste medido (WCAG 2.1, texto sobre `#0b0b0c`)
+## Estrutura
 
-| Cor | Sobre `--bg` | Sobre `--bg-2` | Sobre `--bg-3` | Uso |
-|---|---|---|---|---|
-| `--ink` `#eceee9` | **16,84:1** | 16,27:1 | 15,47:1 | corpo e título |
-| `--ink-70` `#b8bdb6` | **10,30:1** | 9,95:1 | 9,46:1 | texto secundário |
-| `--accent` `#8ef0a8` | **14,22:1** | 13,74:1 | 13,07:1 | números, links, CTA |
-| `#0b0b0c` sobre `--accent` | **14,22:1** | — | — | texto do botão preenchido |
-
-Mínimo exigido: 4,5:1 no corpo e 3:1 em título grande. Nenhuma cor de texto do site fica abaixo de 9:1.
-
-## Medidas de layout (01/12/2026, `node tools/check-widths.mjs "file://$PWD/games/" games`)
-
-| Largura | Overflow | Alvos < 44×44 | Imagens quebradas | h1 | h2 | Largura da coluna |
-|---|---|---|---|---|---|---|
-| 320 | 0 | 0 | 0 | 32 px | 24,8 px | 288 px |
-| 390 | 0 | 0 | 0 | 32 px | 24,8 px | 358 px |
-| 704 | 0 | 0 | 0 | 45,1 px | 24,8 px | 648 px |
-| 768 | 0 | 0 | 0 | 49,2 px | 24,8 px | 707 px |
-| 1024 | 0 | 0 | 0 | 65,5 px | 31,7 px | 942 px |
-| 1280 | 0 | 0 | 0 | 73,6 px | 39,7 px | 1098 px |
-| 1440 | 0 | 0 | 0 | 73,6 px | 39,7 px | 1088 px |
-
-PT (`pt.html`) medido em cópia temporária com os mesmos sete tamanhos: mesmos zeros. Abaixo de 760 px o menu **continua visível** (barra quebra em duas linhas) — esconder com `display:none` criava alvos de 0×0 que a medição conta.
-
-## Referências (o que veio de onde)
-
-| Referência | O que foi usado | Onde está |
-|---|---|---|
-| `Shared/design/AGENTS.md` | temperatura do ramo games, regras comuns (um acento, mono no dado, fio, 44×44) | `:root`, `.perf`, `.proj-prova` |
-| `Shared/design/tokens.css` | apenas as duas famílias e a escala; a cor é a do ramo games | `@font-face`, `--fs-*` |
-| Portfólio dev (`/`) | estrutura de barra, seção numerada e projeto em linha **sem** herdar a cor | `.top`, `.sec-head`, `.proj` |
-
-## Números da página e a fonte de cada um
-
-Nenhum número entra sem medição. Fonte única: `AGENTS.md` da raiz do `site-pessoal` e o repo `engine`.
-
-| Número | Fonte |
-|---|---|
-| 561 lógica / 208 OpenGL | `engine_tests` e `engine_gl_tests`, execução de 30/11/2026, 0 falhas |
-| 173 fps em 1080p | `engine demo --headless 20000 --to-end --size 1920x1080`, Release com GL, mediana de 5 execuções em 30/11/2026 (174,0 · 180,0 · 173,1 · 171,3 · 173,1), Intel UHD 630, fora da tela |
-| 1 draw call / 237 sprites | log de quadro do `engine game --headless 20000 --to-end` |
-| 5×0 em 5049 ticks | mesma execução |
-| 400 draw calls instanciado 2 | `engine bench 200 --frames 40` e `--instanced` |
+Barra → tela inicial (nome, botões e painel de frame debug) → **Placar** (4 números) → **Fases** (grade de fichas: número, nome, motor, o que se joga, prova ou situação, tags, link) → Como trabalho → Arsenal → Contato. Fases com prova medida têm borda no acento; protótipos têm borda neutra e rótulo "Situação".
 
 ## Imagens
 
-- `shots/engine-demo.webp` (800×500, 19 KB): quadro de `engine/docs/img/demo-jogando.png`.
-- `shots/pong.webp` (800×500, 5,9 KB): quadro gravado pela própria engine (`game --screenshot-seq`), 1280×720 reduzido.
-- Nunca print de terceiro, banco de imagem ou mockup. Projeto sem captura utilizável **não entra na grade** — por isso Unreal e os protótipos Unity aparecem só como linha de texto com link, até terem captura.
+- `shots/engine-demo.webp` e `shots/pong.webp`: quadros renderizados pela própria engine.
+- Sem captura: grade e linhas de varredura em CSS com o texto **"captura a caminho"**. Nunca inventar quadro de jogo.
+- `stylish-combat-unity` tem GIF real no README (17/11), **não usado**: o inimigo aparece em magenta chapado, aparência típica de material faltando no Unity. Corrigir no jogo e gravar de novo antes de usar.
+
+## Números e afirmações, com fonte
+
+| O que está na página | Fonte |
+|---|---|
+| 561 lógica / 208 OpenGL | `engine_tests` e `engine_gl_tests`, 30/11/2026, 0 falhas; README e PORTFOLIO.md da engine |
+| 173 fps, 16 draw calls, 5,8 ms em 1080p | demo headless, mediana de 5 execuções em 30/11/2026 (171–180 fps), Intel UHD 630, fora da tela |
+| 400 draw calls, 2 com instancing | `engine bench 200` (PORTFOLIO.md, 30/11). O fps do bench não está na página |
+| 5×0 em 5049 ticks, 1 draw call, 237 sprites | `docs/RELEASE-v0.1.md` e log de quadro da engine |
+| 6/6 em 499 ticks | demo headless, 30/11/2026 |
+| O que se joga nos protótipos Unity e Unreal | seção "What it demonstrates"/"Systems to explore" de cada README, lida em 01/12/2026 |
+| "Não verificado" nas fases 04–06 | seção de status/verificação de cada README |
+
+`flappy-plane-unreal` é privado: não entra.
+
+## Medidas (01/12/2026, build local, Chrome headless, `index.html` e `pt.html`)
+
+| Largura | 320 | 390 | 768 | 1280 | 1440 |
+|---|---|---|---|---|---|
+| overflow horizontal | 0 | 0 | 0 | 0 | 0 |
+| alvos abaixo de 44×44 | 0 | 0 | 0 | 0 | 0 |
+| falhas de contraste | 0 | 0 | 0 | 0 | 0 |
+| texto abaixo de 12 px | 0 | 0 | 0 | 0 | 0 |
+
+Menor contraste de texto medido: 8,04:1. Texto `#eef2f0`: 16,99 / 15,78 / 14,50:1 sobre `#0d0f12` / `#14181d` / `#1b2027`; secundário `#aeb8b3`: 9,42 / 8,75 / 8,04:1; fósforo: 13,87 / 12,88 / 11,84:1. Fichas em 1 coluna até 860 px e 2 acima. Movimento: entrada única e cursor do console; com movimento reduzido, 0 animações.
 
 ## Antes de publicar
 
-1. `node tools/check-widths.mjs "file://$PWD/games/" games` → 0 overflow, 0 alvo < 44×44, 0 imagem quebrada, nas duas páginas medidas.
-2. PT e EN com a mesma estrutura (mesmas seções, mesmas fichas, mesmas ordens).
-3. Conferir o CSS no ar (`curl -s https://felipefeerreira.github.io/games/games.css | head`), não só o arquivo local.
-4. Atualizar a tabela de medidas acima com a data nova.
+1. `python3 -I tools/gerar-games.py`
+2. `node tools/check-widths.mjs "file://$PWD/games/" games` → 0 overflow, 0 alvo < 44×44, 0 imagem quebrada.
+3. Depois de publicar, conferir o CSS no ar (`games.css?v=2`) e as fontes em `games/fonts/` com 200.
+
+## Histórico
+
+01/12 10:09 (`da8b366`): mesmo visual do portfólio. 10:38 (`9db1745`): sala escura, mas com o esqueleto do portfólio (39 de 50 classes em comum, Space Grotesk em minúsculas, mono 11 px em 15 trechos). Tarde: estrutura própria de jogo (este documento; 20 de 53 nomes de classe em comum, todos genéricos).
