@@ -30,6 +30,7 @@
     <span class="dim">dos Reis</span>
     <span class="acc">engine · frame · shader</span>
   </h1>
+  <p class="wrap-shell"><b>$</b> ./engine demo --headless --to-end <span aria-hidden="true">·</span> 6 de 6 coletados, 499 ticks</p>
   <div class="hero-in">
     <div>
       <p class="lede">Escrevo a engine em que meus jogos rodam: C++20 e OpenGL 4.6 do zero, com carregador glTF, editor de cena e um Pong jogável em cima dela. Cada afirmação abaixo tem o teste ou o tempo de quadro que a prova.</p>
@@ -40,9 +41,10 @@
       </div>
     </div>
 
+
     <aside class="perf" aria-label="Painel de perfil da engine, medido">
       <p class="perf-head"><span>frame debug</span><span>1280×720</span></p>
-      <p class="perf-sub">capturado pela própria engine, sem gravador de tela</p>
+      <div class="perf-body"><p class="perf-sub">capturado pela própria engine, sem gravador de tela</p>
       <ul class="perf-list">
         <li><span class="k">draw calls · Pong</span><span class="lead"></span><span class="v hot">1</span></li>
         <li><span class="k">sprites · Pong</span><span class="lead"></span><span class="v">237</span></li>
@@ -52,10 +54,10 @@
         <li><span class="k">demo 3D · 1080p</span><span class="lead"></span><span class="v hot">173 fps</span></li>
       </ul>
       <div class="bars" aria-hidden="true">
-        <div class="bar-row"><span>561 testes</span><span class="meter"><i style="width:100%"></i></span></div>
-        <div class="bar-row"><span>208 gl</span><span class="meter"><i style="width:37%"></i></span></div>
+        <div class="bar-row"><span>testes</span><span class="meter"><i style="width:100%"></i></span><b>561</b></div>
+        <div class="bar-row"><span>opengl</span><span class="meter"><i style="width:37%"></i></span><b>208</b></div>
       </div>
-      <p class="perf-foot">Intel UHD 630 · Mesa 26.0.8 · fora da tela</p>
+      <p class="perf-foot">Intel UHD 630 · Mesa 26.0.8 · fora da tela</p></div>
     </aside>
   </div>
   <p class="fonte">Testes: <code>engine_tests</code> 561/561 e <code>engine_gl_tests</code> 208/208, rodados em 30/11/2026 com 0 falhas. Número de 1080p: mediana de 5 execuções em 30/11/2026 (174,0 · 180,0 · 173,1 · 171,3 · 173,1), renderizando fora da tela e sem limite de vsync. Pong: 1 draw call, 237 sprites, 5×0 em 5049 ticks, do log de quadro da própria engine.</p>
@@ -68,7 +70,7 @@
   <div class="projgrid">
 
     <article class="proj">
-      <figure class="proj-img"><img src="shots/engine-demo.webp" width="800" height="500" alt="Demo 3D da engine: cubos coloridos num piso ladrilhado com sombra e HUD no canto superior." loading="lazy"></figure>
+      <figure class="proj-img" data-tag="engine · 1280x720"><img src="shots/engine-demo.webp" width="800" height="500" alt="Demo 3D da engine: cubos coloridos num piso ladrilhado com sombra e HUD no canto superior." loading="lazy"></figure>
       <div>
         <p class="proj-id">engine · C++20 · OpenGL 4.6</p>
         <h3>Uma engine 3D escrita do zero</h3>
@@ -83,7 +85,7 @@
     </article>
 
     <article class="proj">
-      <figure class="proj-img"><img src="shots/pong.webp" width="800" height="500" alt="Pong rodando na engine: duas raquetes, a bola e o placar de sete segmentos sobre um fundo escuro com estrelas." loading="lazy"></figure>
+      <figure class="proj-img" data-tag="pong · captura da engine"><img src="shots/pong.webp" width="800" height="500" alt="Pong rodando na engine: duas raquetes, a bola e o placar de sete segmentos sobre um fundo escuro com estrelas." loading="lazy"></figure>
       <div>
         <p class="proj-id">Pong · o primeiro jogo na engine</p>
         <h3>Pong, feito só com ela</h3>
