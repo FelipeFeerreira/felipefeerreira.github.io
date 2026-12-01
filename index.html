@@ -5,154 +5,184 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Felipe Ferreira dos Reis — Desenvolvedor Full Stack</title>
 <meta name="description" content="Desenvolvedor full stack: PDV em uso diário numa loja, produtos web com demo e engine de jogo própria em C++20/OpenGL.">
-<meta name="color-scheme" content="dark">
-<link rel="stylesheet" href="style.css?v=3">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=4">
 <link rel="alternate" hreflang="en" href="en.html">
 </head>
 <body>
 
 <div class="top">
-  <div class="wrap">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Felipe Ferreira</a>
     <nav class="menu" aria-label="Seções"><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
     <nav class="lang" aria-label="Idioma"><span aria-current="true">PT</span><a href="en.html" hreflang="en">EN</a></nav>
+    <a class="btn primary cv" href="felipe-ferreira-cv.pdf" download>CV</a>
   </div>
 </div>
 
-<header class="hero wrap">
-  <div class="panel">
-    <h1>Felipe Ferreira dos Reis</h1>
-    <p class="role">Desenvolvedor Full Stack</p>
-    <p class="headline">Entrego o sistema inteiro — banco, API, tela e a operação do dia a dia — e escrevo minha própria engine de jogo em C++.</p>
-    <div class="actions">
-      <a class="btn primary" href="felipe-ferreira-cv.pdf" download>CV em português (PDF)</a>
-      <a class="btn ghost" href="felipe-ferreira-cv-en.pdf" download>CV in English (PDF)</a>
-      <a class="btn ghost" href="https://github.com/FelipeFeerreira">GitHub</a>
+<header class="hero wrap" id="top">
+  <p class="eyebrow">Desenvolvedor full stack · Salto/SP · remoto</p>
+  <h1>
+    <span>Felipe Ferreira</span>
+    <span class="dim">dos Reis</span>
+    <span class="acc">banco · api · tela · operação</span>
+  </h1>
+  <div class="hero-in">
+    <div>
+      <p class="lede">Entrego o sistema inteiro — banco, API, tela e a operação do dia a dia — e escrevo minha própria engine de jogo em C++.</p>
+      <div class="actions">
+        <a class="btn primary" href="felipe-ferreira-cv.pdf" download>CV em português (PDF)</a>
+        <a class="btn" href="felipe-ferreira-cv-en.pdf" download>CV in English (PDF)</a>
+        <a class="btn" href="https://github.com/FelipeFeerreira">GitHub</a>
+      </div>
     </div>
+    <aside class="recibo" aria-label="Comprovante de trabalho">
+      <p class="rec-head">Comprovante de trabalho</p>
+      <p class="rec-sub">Salto/SP · 30/11/2026</p>
+      <ul class="rec-list">
+        <li><span class="k">Vendas concluídas</span><span class="lead"></span><span class="v">7.190</span></li>
+        <li><span class="k">Testes de backend</span><span class="lead"></span><span class="v">171</span></li>
+        <li><span class="k">Testes de lógica</span><span class="lead"></span><span class="v">561</span></li>
+        <li><span class="k">Testes de OpenGL</span><span class="lead"></span><span class="v">208</span></li>
+        <li><span class="k">Demo 3D a 1080p</span><span class="lead"></span><span class="v">173 fps*</span></li>
+      </ul>
+      <p class="rec-total"><span>Status</span><b>em produção</b></p>
+      <div class="barcode" aria-hidden="true"></div>
+      <p class="rec-thanks">Obrigado pela preferência</p>
+    </aside>
   </div>
+  <p class="fonte">Vendas: medido no banco de produção em 30/11/2026. Testes: execução do CI de 22/11/2026. * Mediana de 5 execuções em 30/11/2026 numa Intel UHD 630, renderizando fora da tela (sem limite de vsync); faixa de 171 a 180 fps.</p>
 </header>
 
 <main>
 
-  <section class="wrap proofs" aria-label="Números do trabalho">
-    <ul class="stats">
-      <li><b>7.190</b><span>vendas concluídas no PDV que roda na loja</span></li>
-      <li><b>171</b><span>testes de backend desse PDV passando no CI</span></li>
-      <li><b>561</b><span>testes de lógica passando na engine</span></li>
-      <li><b>173 fps</b><span>demo 3D da engine em 1080p*</span></li>
-    </ul>
-    <p class="note">Vendas: medido no banco de produção em 30/11/2026. Testes: execução do CI de 22/11/2026. * Mediana de 5 execuções em 30/11/2026 numa Intel UHD 630, renderizando fora da tela (sem limite de vsync); faixa de 171 a 180 fps.</p>
-  </section>
-
-  <section class="wrap" id="projetos">
-    <h2>Projetos</h2>
+  <section class="sec wrap" id="projetos">
+    <div class="sec-head"><span class="num">01</span><h2>Projetos</h2></div>
     <div class="projgrid">
-      <article class="pcard">
-        <img src="shots/engine.webp" width="800" height="500" alt="Quadro da demo 3D rodando na engine" loading="lazy">
-        <div class="body">
+      <article class="proj">
+        <figure class="proj-img"><img src="shots/engine.webp" width="800" height="500" alt="Quadro da demo 3D rodando na engine" loading="lazy"></figure>
+        <div>
+          <p class="proj-id">P-01</p>
           <h3>Engine de jogo própria</h3>
-          <p>Renderer 2D e 3D com sombra, carregador glTF e editor com gizmo e undo.</p>
-          <p class="proof">Prova: um Pong jogável feito só com ela; 561 testes de lógica e 208 de OpenGL passando em 30/11/2026.</p>
+          <p class="proj-what">Renderer 2D e 3D com sombra, carregador glTF e editor com gizmo e undo.</p>
+          <p class="proj-prova">Prova: um Pong jogável feito só com ela; 561 testes de lógica e 208 de OpenGL passando em 30/11/2026.</p>
           <ul class="tags"><li>C++20</li><li>OpenGL 4.6</li><li>SDL3</li><li>ImGui</li></ul>
           <div class="links">
-          <a class="btn primary" href="https://github.com/FelipeFeerreira/engine/releases/tag/v0.1" aria-label="Engine de jogo própria: Release v0.1">Release v0.1</a>
-          <a class="btn ghost" href="https://github.com/FelipeFeerreira/engine" aria-label="Engine de jogo própria: Repositório">Repositório</a>
+            <a class="btn primary" href="https://github.com/FelipeFeerreira/engine/releases/tag/v0.1" aria-label="Engine de jogo própria: Release v0.1">Release v0.1</a>
+            <a class="btn" href="https://github.com/FelipeFeerreira/engine" aria-label="Engine de jogo própria: Repositório">Repositório</a>
           </div>
         </div>
       </article>
-      <article class="pcard">
-        <img src="shots/retail-pos.webp" width="800" height="500" alt="Tela de caixa em instância de demonstração com dados fictícios" loading="lazy">
-        <div class="body">
+
+      <article class="proj">
+        <figure class="proj-img"><img src="shots/retail-pos.webp" width="800" height="500" alt="Tela de caixa em instância de demonstração com dados fictícios" loading="lazy"></figure>
+        <div>
+          <p class="proj-id">P-02</p>
           <h3>Retail POS</h3>
-          <p>O ponto de venda que a loja da minha família usa todo dia: venda, estoque, fiado e caixa.</p>
-          <p class="proof">Prova: sistema em uso real. Código privado; o print é de uma demo com dados fictícios.</p>
+          <p class="proj-what">O ponto de venda que a loja da minha família usa todo dia: venda, estoque, fiado e caixa.</p>
+          <p class="proj-prova">Prova: sistema em uso real. Código privado; o print é de uma demo com dados fictícios.</p>
           <ul class="tags"><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>React</li><li>Python</li></ul>
           <div class="links">
-          <a class="btn primary" href="https://github.com/FelipeFeerreira/retail-pos-case-study" aria-label="Retail POS: Estudo de caso">Estudo de caso</a>
+            <a class="btn primary" href="https://github.com/FelipeFeerreira/retail-pos-case-study" aria-label="Retail POS: Estudo de caso">Estudo de caso</a>
           </div>
         </div>
       </article>
-      <article class="pcard">
-        <img src="shots/auto-pecas.webp" width="800" height="500" alt="Página inicial do catálogo de autopeças" loading="lazy">
-        <div class="body">
+
+      <article class="proj">
+        <figure class="proj-img"><img src="shots/auto-pecas.webp" width="800" height="500" alt="Página inicial do catálogo de autopeças" loading="lazy"></figure>
+        <div>
+          <p class="proj-id">P-03</p>
           <h3>Auto Peças Ferreira</h3>
-          <p>Catálogo de autopeças com 20 produtos, busca e pedido de orçamento.</p>
-          <p class="proof">Prova: páginas de produto geradas de um arquivo de dados, sem banco.</p>
+          <p class="proj-what">Catálogo de autopeças com 20 produtos, busca e pedido de orçamento.</p>
+          <p class="proj-prova">Prova: páginas de produto geradas de um arquivo de dados, sem banco.</p>
           <ul class="tags"><li>HTML</li><li>JavaScript</li><li>CSS</li><li>Python</li></ul>
           <div class="links">
-          <a class="btn primary" href="https://felipefeerreira.github.io/auto-pecas-ferreira/" aria-label="Auto Peças Ferreira: Site no ar">Site no ar</a>
-          <a class="btn ghost" href="https://github.com/FelipeFeerreira/auto-pecas-ferreira" aria-label="Auto Peças Ferreira: Repositório">Repositório</a>
+            <a class="btn primary" href="https://felipefeerreira.github.io/auto-pecas-ferreira/" aria-label="Auto Peças Ferreira: Site no ar">Site no ar</a>
+            <a class="btn" href="https://github.com/FelipeFeerreira/auto-pecas-ferreira" aria-label="Auto Peças Ferreira: Repositório">Repositório</a>
           </div>
         </div>
       </article>
-      <article class="pcard">
-        <img src="shots/verdikt.webp" width="800" height="500" alt="Demo do catálogo Verdikt com 9 obras" loading="lazy">
-        <div class="body">
+
+      <article class="proj">
+        <figure class="proj-img"><img src="shots/verdikt.webp" width="800" height="500" alt="Demo do catálogo Verdikt com 9 obras" loading="lazy"></figure>
+        <div>
+          <p class="proj-id">P-04</p>
           <h3>Verdikt</h3>
-          <p>Catálogo de séries, filmes, jogos e livros com nota por obra.</p>
-          <p class="proof">Prova: demo somente leitura com 9 obras e filtro por tipo; notas de demonstração marcadas.</p>
+          <p class="proj-what">Catálogo de séries, filmes, jogos e livros com nota por obra.</p>
+          <p class="proj-prova">Prova: demo somente leitura com 9 obras e filtro por tipo; notas de demonstração marcadas.</p>
           <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
           <div class="links">
-          <a class="btn primary" href="https://felipefeerreira.github.io/verdikt-demo/" aria-label="Verdikt: Demo">Demo</a>
-          <a class="btn ghost" href="https://github.com/FelipeFeerreira/verdikt-demo" aria-label="Verdikt: Repositório">Repositório</a>
+            <a class="btn primary" href="https://felipefeerreira.github.io/verdikt-demo/" aria-label="Verdikt: Demo">Demo</a>
+            <a class="btn" href="https://github.com/FelipeFeerreira/verdikt-demo" aria-label="Verdikt: Repositório">Repositório</a>
           </div>
         </div>
       </article>
-      <article class="pcard">
-        <img src="shots/agentdesk.webp" width="800" height="500" alt="Painel do AgentDesk em modo demonstração" loading="lazy">
-        <div class="body">
+
+      <article class="proj">
+        <figure class="proj-img"><img src="shots/agentdesk.webp" width="800" height="500" alt="Painel do AgentDesk em modo demonstração" loading="lazy"></figure>
+        <div>
+          <p class="proj-id">P-05</p>
           <h3>AgentDesk AI</h3>
-          <p>Atendimento com agentes de IA: chamada de ferramentas, base de conhecimento e CRM.</p>
-          <p class="proof">Prova: escalonamento para humano e registro de execução. Integrações simuladas na demo local.</p>
+          <p class="proj-what">Atendimento com agentes de IA: chamada de ferramentas, base de conhecimento e CRM.</p>
+          <p class="proj-prova">Prova: escalonamento para humano e registro de execução. Integrações simuladas na demo local.</p>
           <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li></ul>
           <div class="links">
-          <a class="btn primary" href="https://github.com/FelipeFeerreira/agentdesk-ai" aria-label="AgentDesk AI: Repositório">Repositório</a>
+            <a class="btn primary" href="https://github.com/FelipeFeerreira/agentdesk-ai" aria-label="AgentDesk AI: Repositório">Repositório</a>
           </div>
         </div>
       </article>
-      <article class="pcard">
-        <img src="shots/rastro.webp" width="800" height="500" alt="Painel de gastos do Rastro Público" loading="lazy">
-        <div class="body">
+
+      <article class="proj">
+        <figure class="proj-img"><img src="shots/rastro.webp" width="800" height="500" alt="Painel de gastos do Rastro Público" loading="lazy"></figure>
+        <div>
+          <p class="proj-id">P-06</p>
           <h3>Rastro Público</h3>
-          <p>Painel de gastos públicos: despesas parlamentares, contas eleitorais, emendas e contratos.</p>
-          <p class="proof">Prova: 1.472.467 registros publicados no painel em 30/11/2026; API em Python e PostgreSQL.</p>
+          <p class="proj-what">Painel de gastos públicos: despesas parlamentares, contas eleitorais, emendas e contratos.</p>
+          <p class="proj-prova">Prova: 1.472.467 registros publicados no painel em 30/11/2026; API em Python e PostgreSQL.</p>
           <ul class="tags"><li>FastAPI</li><li>Next.js</li><li>PostgreSQL</li><li>Docker</li></ul>
           <div class="links">
-          <a class="btn primary" href="https://rastro-publico.vercel.app/gastos" aria-label="Rastro Público: Painel de gastos">Painel de gastos</a>
-          <a class="btn ghost" href="https://github.com/FelipeFeerreira/rastro-publico" aria-label="Rastro Público: Repositório">Repositório</a>
+            <a class="btn primary" href="https://rastro-publico.vercel.app/gastos" aria-label="Rastro Público: Painel de gastos">Painel de gastos</a>
+            <a class="btn" href="https://github.com/FelipeFeerreira/rastro-publico" aria-label="Rastro Público: Repositório">Repositório</a>
           </div>
         </div>
       </article>
-      <article class="pcard">
-        <img src="shots/vertice.webp" width="800" height="500" alt="Página inicial da imobiliária fictícia Vertice" loading="lazy">
-        <div class="body">
+
+      <article class="proj">
+        <figure class="proj-img"><img src="shots/vertice.webp" width="800" height="500" alt="Página inicial da imobiliária fictícia Vertice" loading="lazy"></figure>
+        <div>
+          <p class="proj-id">P-07</p>
           <h3>Vertice Realty</h3>
-          <p>Imobiliária fictícia (projeto de portfólio) com busca, atendimento guiado e CRM.</p>
-          <p class="proof">Prova: qualificação de lead por regras e agendamento sem horário duplicado.</p>
+          <p class="proj-what">Imobiliária fictícia (projeto de portfólio) com busca, atendimento guiado e CRM.</p>
+          <p class="proj-prova">Prova: qualificação de lead por regras e agendamento sem horário duplicado.</p>
           <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Prisma</li><li>PostgreSQL</li></ul>
           <div class="links">
-          <a class="btn primary" href="https://vertice-realty.vercel.app" aria-label="Vertice Realty: Demo">Demo</a>
-          <a class="btn ghost" href="https://github.com/FelipeFeerreira/vertice-realty" aria-label="Vertice Realty: Repositório">Repositório</a>
+            <a class="btn primary" href="https://vertice-realty.vercel.app" aria-label="Vertice Realty: Demo">Demo</a>
+            <a class="btn" href="https://github.com/FelipeFeerreira/vertice-realty" aria-label="Vertice Realty: Repositório">Repositório</a>
           </div>
         </div>
       </article>
-      <article class="pcard">
-        <img src="shots/bloom.webp" width="800" height="500" alt="Página inicial da clínica fictícia Bloom" loading="lazy">
-        <div class="body">
+
+      <article class="proj">
+        <figure class="proj-img"><img src="shots/bloom.webp" width="800" height="500" alt="Página inicial da clínica fictícia Bloom" loading="lazy"></figure>
+        <div>
+          <p class="proj-id">P-08</p>
           <h3>Bloom Wellness</h3>
-          <p>Site de clínica fictícia (projeto de portfólio) com agendamento e painel de leads.</p>
-          <p class="proof">Prova: horários disponíveis ao vivo e acompanhamento do status de cada automação.</p>
+          <p class="proj-what">Site de clínica fictícia (projeto de portfólio) com agendamento e painel de leads.</p>
+          <p class="proj-prova">Prova: horários disponíveis ao vivo e acompanhamento do status de cada automação.</p>
           <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li></ul>
           <div class="links">
-          <a class="btn primary" href="https://bloom-wellnessdefinitive.vercel.app" aria-label="Bloom Wellness: Demo">Demo</a>
-          <a class="btn ghost" href="https://github.com/FelipeFeerreira/bloom-wellness" aria-label="Bloom Wellness: Repositório">Repositório</a>
+            <a class="btn primary" href="https://bloom-wellnessdefinitive.vercel.app" aria-label="Bloom Wellness: Demo">Demo</a>
+            <a class="btn" href="https://github.com/FelipeFeerreira/bloom-wellness" aria-label="Bloom Wellness: Repositório">Repositório</a>
           </div>
         </div>
       </article>
     </div>
   </section>
 
-  <section class="wrap" id="sobre">
-    <h2>Sobre mim</h2>
+  <section class="sec wrap" id="sobre">
+    <div class="sec-head"><span class="num">02</span><h2>Sobre mim</h2></div>
     <div class="about">
       <p>Comecei a trabalhar com software em 2021, na Pop One Mobilidade: fiz telas e o fluxo de agendamento do app em React Native e operei o sistema interno.</p>
       <p>Na JCW Assistance (nov/2022 a mar/2024) fui desenvolvedor full stack e suporte; construí a plataforma que tirou da planilha o cálculo do pagamento de motoristas. Em 2025 trabalhei na PepsiCo, de julho a setembro, em planejamento de suprimentos.</p>
@@ -164,8 +194,8 @@
     </dl>
   </section>
 
-  <section class="wrap">
-    <h2>Ferramentas</h2>
+  <section class="sec wrap">
+    <div class="sec-head"><span class="num">03</span><h2>Ferramentas</h2></div>
     <div class="toolgrid">
       <div class="group"><h3>Web e sistemas</h3><ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Java / Spring Boot</li><li>Python</li></ul></div>
       <div class="group"><h3>Jogos (projetos próprios)</h3><ul class="chips"><li>C++ / OpenGL</li><li>Unreal</li><li>Unity</li></ul></div>
@@ -174,9 +204,9 @@
     <p class="more"><a href="roadmap-games/">Meu roteiro de estudos em jogos →</a></p>
   </section>
 
-  <section class="wrap" id="contato">
-    <h2>Contato</h2>
-    <div class="panel contact">
+  <section class="sec wrap" id="contato">
+    <div class="sec-head"><span class="num">04</span><h2>Contato</h2></div>
+    <div class="contact">
       <p class="place">Salto/SP · trabalho remoto</p>
       <ul>
         <li><span>E-mail</span><a href="mailto:fe.ferreiradosreis@gmail.com">fe.ferreiradosreis@gmail.com</a></li>
@@ -185,7 +215,7 @@
       </ul>
       <div class="actions">
         <a class="btn primary" href="felipe-ferreira-cv.pdf" download>CV em português (PDF)</a>
-        <a class="btn ghost" href="felipe-ferreira-cv-en.pdf" download>CV in English (PDF)</a>
+        <a class="btn" href="felipe-ferreira-cv-en.pdf" download>CV in English (PDF)</a>
       </div>
     </div>
   </section>

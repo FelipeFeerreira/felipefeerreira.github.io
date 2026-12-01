@@ -4,34 +4,32 @@ Site de portfólio do Felipe Ferreira dos Reis. HTML + CSS puro, **sem build, se
 
 Publicado em **https://felipefeerreira.github.io/** (branch `main`). Em 30/11/2026 o Felipe autorizou publicar o portfólio novo.
 
-## Referências atuais (30/11/2026, segunda versão)
+## Referências (01/12/2026, terceira versão)
 
-Pedido do Felipe: refazer o site combinando dois sites que ele mandou. Copiar **estrutura**, nunca texto, imagem, marca, nome de cliente, cidade, telefone ou identidade de nenhum dos dois.
+Pedido do Felipe em 01/12/2026: *"design único, principalmente o site pessoal de portfólio, e que todos sigam um mesmo caminho"*, mandando `https://ctrl-zia.com/#top` como referência. O sistema visual que vale para este site e para os outros fica em `OpenBot/Shared/design/` (`AGENTS.md`, `tokens.css` e `referencia-ctrl-zia.md`, com o que foi medido lá).
 
 | Referência | O que veio (estrutura) | Onde está aqui |
 |---|---|---|
-| mateusferreira.crd.co | Topo centrado com nome grande e cargo em maiúsculas espaçadas; formato de cartão com respiro; "sobre" em primeira pessoa; bloco de contato com cidade, e-mail, LinkedIn e CV; lista de ferramentas de uso real; rodapé simples | `.hero .panel`, `.role`, `#sobre`, `#contato`, `.toolgrid`, `footer` |
-| guselect.com/pt/ | Grade de cards com print, uma explicação curta e botão de ação por projeto; faixa de números verificáveis | `.projgrid` / `.pcard`, `.stats` + `.note` |
+| ctrl-zia.com | Leitura da gramática, nunca cópia: hero de tela cheia, título grande com tracking negativo, **um** objeto-assinatura no hero, seção numerada com numeral gigante, fio de 1–2px, raio zero, mono em todo dado | `.hero`, `h1`, `.recibo`, `.sec-head`/`.num`, `.proj` |
+| mateusferreira.crd.co | Nome grande no topo, sobre em primeira pessoa, bloco de contato, rodapé simples | `.hero`, `#sobre`, `#contato`, `footer` |
+| guselect.com/pt/ | Projeto com print, uma explicação curta e o que ele prova, mais a faixa de números verificáveis | `.proj`, `.recibo` |
 
-Não veio: cores, fontes, textos, imagens, vídeos, telefone e a linha de copyright. O tema escuro com destaque verde é próprio deste site.
+Nada de cor, fonte, texto, imagem, telefone ou marca de qualquer uma delas. A identidade é própria: **ficha técnica / cupom fiscal** (papel quente, tinta preta, carimbo vermelho, recibo como prova do trabalho).
 
-Ordem da página: barra (seções + PT/EN) → topo → números → projetos → sobre → ferramentas → contato → rodapé. Cada card tem 2 linhas: o que é e o que prova. Projeto de cliente fictício é declarado como fictício no card.
-
-## Escala em números (medida em 30/11/2026 com `tools/check-widths.mjs`)
+## Escala em números (medida em 01/12/2026 com `tools/check-widths.mjs`)
 
 | Medida | 320 px | 390 px | 768 px | 1280 px | 1440 px |
 |---|---|---|---|---|---|
-| h1 (maiúsculas) | 28 px | 28 px | 43 px | 48 px | 48 px |
-| h2 (maiúsculas) | 20 px | 20 px | 20 px | 20 px | 20 px |
-| corpo | 16 px | 16 px | 16 px | 16 px | 16 px |
-| largura da grade | 283 px | 353 px | 731 px | 1115 px | 1115 px |
-| colunas de projeto | 1 | 1 | 2 | 2 | 2 |
+| h1 | 33,6 px | 33,6 px | 66 px | 110 px | 123,8 px |
+| h2 | 25,6 px | 25,6 px | 26,1 px | 40 px | 40 px |
+| corpo | 17 px | 17 px | 17 px | 17 px | 17 px |
+| largura da coluna | 280 px | 350 px | 707 px | 1146 px | 1136 px |
+| colunas de projeto | 1 | 1 | 1 | 1 | 1 |
 | overflow horizontal | 0 | 0 | 0 | 0 | 0 |
-| links abaixo de 44×44 px | 0 | 0 | 0 | 0 | 0 |
+| links abaixo de 44×44 | 0 | 0 | 0 | 0 | 0 |
+| imagens quebradas | 0 | 0 | 0 | 0 | 0 |
 
-Largura máxima `--wrap: 72rem`. Grade de projetos: 1 coluna abaixo de 44 rem, 2 a partir daí (card grande, como na referência). Números: 2×2 no celular, 4 em linha a partir de 44 rem. A página `roadmap-games/` tem CSS próprio.
-
-`index.html` e `en.html` têm a mesma estrutura: toda mudança entra nas duas.
+Projeto é **linha**, não cartão: print de um lado e ficha mono do outro, alternando o lado; abaixo de 820 px empilha. Medido também em 390, 704 e 1024 px: 0 de overflow nas duas páginas.
 
 ## Números da home e a fonte de cada um
 
@@ -52,9 +50,9 @@ Largura máxima `--wrap: 72rem`. Grade de projetos: 1 coluna abaixo de 44 rem, 2
 
 ## Paleta e fontes
 
-Tema escuro único (`color-scheme: dark`). Variáveis em `:root`, nunca hex solto no HTML: `--bg #0d1015`, `--bar #090b0f`, `--card #151a22`, `--line #29313d`, `--ink #edf1f7`, `--muted #a5b0c0`, `--accent #5fe0b0`, `--accent-ink #06150f`.
+Tema claro único (`color-scheme: light`). Variáveis em `:root` do `style.css`, nunca hex solto no HTML (conferido: 0 ocorrência): `--paper #f3efe6`, `--paper-2 #e9e3d5`, `--ink #14120f`, `--ink-70/55` como rgba da tinta, `--line rgba(20,18,15,.16)`, `--line-strong .34`, `--accent #cf3f2a`, `--accent-ink #f3efe6`.
 
-Fontes: `system-ui` no corpo; `ui-monospace` no cargo, nos números, nos rótulos e nas tags. Sem fonte externa.
+Fontes self-hosted em `fonts/`: **Space Grotesk** 500 e 700 (texto e título) e **IBM Plex Mono** 400 (número, rótulo, tag, rodapé). Nenhum CDN, nenhuma requisição de fonte externa; as duas de peso entram com `preload`. Trocar a cor de acento é mexer só em `--accent`.
 
 ## Currículos servidos pelo site
 
