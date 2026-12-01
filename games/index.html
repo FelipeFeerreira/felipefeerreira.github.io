@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felipe Ferreira — Game programmer</title>
+<meta name="description" content="Game programming portfolio: a from-scratch C++20 / OpenGL 4.6 engine with its own editor, a playable Pong built only with it, and measured numbers behind every claim.">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="../fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="games.css?v=1">
+<link rel="alternate" hreflang="pt-BR" href="pt.html">
+<link rel="canonical" href="https://felipefeerreira.github.io/games/">
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Felipe Ferreira</a>
+    <nav class="menu" aria-label="Sections"><a href="#projects">Projects</a><a href="#about">About</a><a href="#tools">Tools</a><a href="#contact">Contact</a></nav>
+    <nav class="lang" aria-label="Language"><span aria-current="true">EN</span><a href="pt.html" hreflang="pt-BR">PT</a></nav>
+    <a class="btn primary cv" href="https://github.com/FelipeFeerreira/engine">Engine repo</a>
+  </div>
+</div>
+
+<header class="hero wrap" id="top">
+  <p class="eyebrow">Game programmer · C++ / OpenGL / Unity / Unreal · Salto/SP · remote</p>
+  <h1>
+    <span>Felipe Ferreira</span>
+    <span class="dim">dos Reis</span>
+    <span class="acc">engine · frame · shader</span>
+  </h1>
+  <div class="hero-in">
+    <div>
+      <p class="lede">I build the engine my games run on: C++20 and OpenGL 4.6 written from scratch, with a glTF loader, a scene editor and a playable Pong on top of it. Every claim below has the test or the frame time that proves it.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/FelipeFeerreira/engine">Source and numbers</a>
+        <a class="btn" href="#projects">See the games</a>
+        <a class="btn" href="../roadmap-games/">Study roadmap</a>
+      </div>
+    </div>
+
+    <aside class="perf" aria-label="Profile panel of the engine, measured">
+      <p class="perf-head"><span>frame debug</span><span>1280×720</span></p>
+      <p class="perf-sub">captured by the engine itself, no screen recorder</p>
+      <ul class="perf-list">
+        <li><span class="k">draw calls · Pong</span><span class="lead"></span><span class="v hot">1</span></li>
+        <li><span class="k">sprites · Pong</span><span class="lead"></span><span class="v">237</span></li>
+        <li><span class="k">match · Pong</span><span class="lead"></span><span class="v">5×0 / 5049 ticks</span></li>
+        <li><span class="k">tests · logic</span><span class="lead"></span><span class="v">561</span></li>
+        <li><span class="k">tests · OpenGL</span><span class="lead"></span><span class="v">208</span></li>
+        <li><span class="k">3D demo · 1080p</span><span class="lead"></span><span class="v hot">173 fps</span></li>
+      </ul>
+      <div class="bars" aria-hidden="true">
+        <div class="bar-row"><span>561 tests</span><span class="meter"><i style="width:100%"></i></span></div>
+        <div class="bar-row"><span>208 gl</span><span class="meter"><i style="width:37%"></i></span></div>
+      </div>
+      <p class="perf-foot">Intel UHD 630 · Mesa 26.0.8 · offscreen</p>
+    </aside>
+  </div>
+  <p class="fonte">Tests: <code>engine_tests</code> 561/561 and <code>engine_gl_tests</code> 208/208, run 30/11/2026 with 0 failures. 1080p number: median of 5 runs on 30/11/2026 (174.0 · 180.0 · 173.1 · 171.3 · 173.1), rendered offscreen with no vsync cap. Pong: 1 draw call, 237 sprites, 5×0 in 5049 ticks, from the engine's own frame log.</p>
+</header>
+
+<main>
+
+<section class="sec wrap" id="projects">
+  <div class="sec-head"><span class="num">01</span><h2>Games</h2></div>
+  <div class="projgrid">
+
+    <article class="proj">
+      <figure class="proj-img"><img src="shots/engine-demo.webp" width="800" height="500" alt="3D demo of the engine: coloured cubes on a tiled floor with shadows, HUD at the top left." loading="lazy"></figure>
+      <div>
+        <p class="proj-id">engine · C++20 · OpenGL 4.6</p>
+        <h3>A 3D engine written from scratch</h3>
+        <p class="proj-what">Sprite batch, meshes with a shadow-casting light, glTF 2.0 with skinning and animation, PBR metallic-roughness with GGX, a linear HDR pipeline with ACES and exact sRGB output, and a Dear ImGui editor with a JSON scene, gizmo and undo. Dependencies are only vendored libraries (SDL3, ImGui, glm); no engine and no downloaded assets.</p>
+        <p class="proj-prova">561 logic tests + 208 OpenGL tests, each proof comparing a hand-computed value with the pixel read back from the framebuffer. 400 draw calls at 1080p, 2 when instanced.</p>
+        <ul class="tags"><li>C++20</li><li>OpenGL 4.6</li><li>SDL3</li><li>ImGui</li><li>glTF</li><li>CMake</li></ul>
+        <div class="links">
+          <a class="btn" href="https://github.com/FelipeFeerreira/engine">Repository</a>
+          <a class="btn" href="https://github.com/FelipeFeerreira/engine/blob/master/PORTFOLIO.md">Numbers and limits</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <figure class="proj-img"><img src="shots/pong.webp" width="800" height="500" alt="Pong running in the engine: two paddles, the ball and the seven-segment score on a dark starfield." loading="lazy"></figure>
+      <div>
+        <p class="proj-id">Pong · the first game on the engine</p>
+        <h3>Pong, built only with it</h3>
+        <p class="proj-what">A complete match: AABB collision, seven-segment score, an AI with reaction delay, window and headless modes. Nothing borrowed from another framework — it runs on the same renderer, input and fixed-step loop as the 3D demo.</p>
+        <p class="proj-prova">Deterministic headless run: 5×0 in 5049 ticks, 1 draw call and 237 sprites per frame. The screenshot above is a frame the engine wrote itself.</p>
+        <ul class="tags"><li>gameplay</li><li>fixed step</li><li>sprite batch</li><li>headless CI</li></ul>
+        <div class="links">
+          <a class="btn" href="https://github.com/FelipeFeerreira/engine/tree/master/src/game">Source</a>
+          <a class="btn" href="https://github.com/FelipeFeerreira/engine/releases">Release</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+  <p class="more">Also in the toolbox: an <a href="https://github.com/FelipeFeerreira/campus-clash-unreal">Unreal Engine C++ prototype</a> and three <a href="https://github.com/FelipeFeerreira?tab=repositories">Unity C# prototypes</a>. They have no clean capture yet, so they stay out of the grid until they do.</p>
+</section>
+
+<section class="sec wrap" id="about">
+  <div class="sec-head"><span class="num">02</span><h2>How I work</h2></div>
+  <div class="about">
+    <p>I learn by building the thing twice: first the smallest version that runs, then the version that can be measured. The engine started as a window that cleared the screen; it now has a shadow map, a glTF loader and gamma correction, and each step has a test that fails if the feature silently disappears.</p>
+    <p>When a number looks good I try to break it — the PBR test compares the pixel against the light equation by hand, and the shadow test isolates the penumbra from the object's silhouette. If the measurement can't discriminate, I say so instead of shipping the number.</p>
+    <dl class="facts">
+      <div><dt>Language of the engine</dt><dd>C++20, no exceptions in the hot path, fixed-step loop with catch-up.</dd></div>
+      <div><dt>What I refuse to fake</dt><dd>Resolution, frame time and screenshots. Every image on this page is a frame the engine rendered.</dd></div>
+      <div><dt>Where the numbers live</dt><dd>In the repository, one command per row, so anyone can rerun them.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec wrap" id="tools">
+  <div class="sec-head"><span class="num">03</span><h2>Tools</h2></div>
+  <div class="toolgrid">
+    <div class="group">
+      <h3>Engine work</h3>
+      <ul class="chips"><li>C++20</li><li>OpenGL 4.6</li><li>GLSL</li><li>SDL3</li><li>glm</li><li>Dear ImGui</li><li>CMake</li><li>glTF 2.0</li></ul>
+    </div>
+    <div class="group">
+      <h3>Engines</h3>
+      <ul class="chips"><li>Unity · C#</li><li>Unreal · C++</li></ul>
+    </div>
+    <div class="group">
+      <h3>Verification</h3>
+      <ul class="chips"><li>glReadPixels</li><li>headless runs</li><li>GitHub Actions</li><li>frame.csv</li></ul>
+    </div>
+  </div>
+  <p class="more"><a href="../roadmap-games/">The study roadmap behind all of this →</a></p>
+</section>
+
+<section class="sec wrap" id="contact">
+  <div class="sec-head"><span class="num">04</span><h2>Contact</h2></div>
+  <div class="contact">
+    <p class="place">Salto, São Paulo · Brazil · remote</p>
+    <ul>
+      <li><span>Email</span><a href="mailto:fe.ferreiradosreis@gmail.com">fe.ferreiradosreis@gmail.com</a></li>
+      <li><span>GitHub</span><a href="https://github.com/FelipeFeerreira">github.com/FelipeFeerreira</a></li>
+      <li><span>Full-stack work</span><a href="https://felipefeerreira.github.io/">felipefeerreira.github.io</a></li>
+    </ul>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/FelipeFeerreira/engine">Engine repository</a>
+      <a class="btn" href="https://github.com/FelipeFeerreira/engine/releases">Latest release</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>Felipe Ferreira dos Reis · 2026 · games portfolio</p>
+  <p><a href="../">Full-stack portfolio</a> · <a href="pt.html" hreflang="pt-BR">Português</a></p>
+</footer>
+
+</body>
+</html>
