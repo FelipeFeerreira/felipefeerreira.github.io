@@ -54,7 +54,7 @@ Projeto é **linha**, não cartão: print de um lado e ficha mono do outro, alte
 
 ## Paleta e fontes
 
-Tema claro único (`color-scheme: light`). Variáveis em `:root` do `style.css`, nunca hex solto no HTML (conferido: 0 ocorrência): `--paper #f3efe6`, `--paper-2 #e9e3d5`, `--ink #14120f`, `--ink-70/55` como rgba da tinta, `--line rgba(20,18,15,.16)`, `--line-strong .34`, `--accent #cf3f2a`, `--accent-ink #f3efe6`.
+Tema claro único (`color-scheme: light`). Variáveis em `:root` do `style.css`, nunca hex solto no HTML (conferido: 0 ocorrência): `--paper #f3efe6`, `--paper-2 #e9e3d5`, `--ink #14120f`, `--ink-70/55` como rgba da tinta (`--ink-55` vale .62 desde 01/12 para dar 4,5:1 em texto pequeno; `--ink-dim` .55 fica só no título grande), `--line rgba(20,18,15,.16)`, `--line-strong .34`, `--accent #cf3f2a`, `--accent-ink #ffffff` (letra sobre o carimbo: 4,78:1; o papel dava 4,16:1). **Pendente de decisão do Felipe:** texto pequeno na cor do carimbo dá 4,16:1 no papel e 3,73:1 no papel 2 (rótulo do hero, `.proj-id`, `.facts dt`, total do recibo).
 
 Fontes self-hosted em `fonts/`: **Space Grotesk** 500 e 700 (texto e título) e **IBM Plex Mono** 400 (número, rótulo, tag, rodapé). Nenhum CDN, nenhuma requisição de fonte externa; as duas de peso entram com `preload`. Trocar a cor de acento é mexer só em `--accent`.
 

@@ -24,11 +24,12 @@
   --paper-2: #e9e3d5;
   --ink: #14120f;
   --ink-70: rgba(20, 18, 15, .70);
-  --ink-55: rgba(20, 18, 15, .55);
+  --ink-55: rgba(20, 18, 15, .62);  /* texto pequeno: 4,99:1 no papel, 4,79:1 no papel 2 */
+  --ink-dim: rgba(20, 18, 15, .55); /* so titulo grande (minimo 3:1) */
   --line: rgba(20, 18, 15, .16);
   --line-strong: rgba(20, 18, 15, .34);
   --accent: #cf3f2a;
-  --accent-ink: #f3efe6;
+  --accent-ink: #ffffff; /* letra sobre o carimbo: 4,78:1 (papel dava 4,16:1) */
 
   --font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -108,7 +109,7 @@ h1, h2, h3 { font-weight: 700; text-wrap: balance; }
 .eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--accent); flex: none; }
 h1 { font-size: var(--fs-hero); line-height: .9; letter-spacing: -.045em; margin: 0 0 clamp(1.25rem, 3vw, 2rem); }
 h1 span { display: block; }
-h1 .dim { color: var(--ink-55); }
+h1 .dim { color: var(--ink-dim); }
 h1 .acc {
   font-family: var(--font-mono); font-weight: 400; font-size: .155em;
   letter-spacing: .22em; text-transform: uppercase; color: var(--accent);
