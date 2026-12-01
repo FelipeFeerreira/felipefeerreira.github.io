@@ -16,6 +16,10 @@ Pedido do Felipe em 01/12/2026: *"design único, principalmente o site pessoal d
 
 Nada de cor, fonte, texto, imagem, telefone ou marca de qualquer uma delas. A identidade é própria: **ficha técnica / cupom fiscal** (papel quente, tinta preta, carimbo vermelho, recibo como prova do trabalho).
 
+## A temperatura do site vem do assunto (regra do Felipe, 01/12/2026)
+
+*"O estilo do site de veterinária combina com veterinária, agora o de games não combina com games."* Clínica acolhedora para clínica (creme `#fbf7f0`, sálvia `#2f6b52`, serifa, cantos suaves); **sala escura e HUD para games** (base `#0d0f12`/`#14181d`, um acento `#8ef0a8`, título e número em condensada caixa alta, mono no dado, raio 0, fio de 1 px, placar e fases). O que se compartilha é a disciplina (um acento, dado em mono, contraste 4,5:1, alvo 44×44, número só com fonte), não a farda. Detalhe de games: `games/AGENTS.md`.
+
 ## Escala em números (medida em 01/12/2026 com `tools/check-widths.mjs`)
 
 | Medida | 320 px | 390 px | 768 px | 1280 px | 1440 px |

@@ -60,9 +60,9 @@ Menor contraste de texto medido: 8,04:1. Texto `#eef2f0`: 16,99 / 15,78 / 14,50:
 ## Antes de publicar
 
 1. `python3 -I tools/gerar-games.py`
-2. `node tools/check-widths.mjs "file://$PWD/games/" games` → 0 overflow, 0 alvo < 44×44, 0 imagem quebrada.
+2. `node tools/check-widths.mjs "file://$PWD/games/" games` → 0 overflow, 0 alvo < 44×44, 0 imagem quebrada. Link escondido (como o botão do repositório na barra até 560 px) não conta como alvo. A ferramenta exige a classe `.projgrid` na grade de fases.
 3. Depois de publicar, conferir o CSS no ar (`games.css?v=2`) e as fontes em `games/fonts/` com 200.
 
 ## Histórico
 
-01/12 10:09 (`da8b366`): mesmo visual do portfólio. 10:38 (`9db1745`): sala escura, mas com o esqueleto do portfólio (39 de 50 classes em comum, Space Grotesk em minúsculas, mono 11 px em 15 trechos). Tarde: estrutura própria de jogo (este documento; 20 de 53 nomes de classe em comum, todos genéricos).
+01/12 10:09 (`da8b366`): mesmo visual do portfólio. 10:38 (`9db1745`): sala escura, mas com o esqueleto do portfólio (39 de 50 classes em comum, Space Grotesk em minúsculas, mono 11 px em 15 trechos). Tarde: estrutura própria de jogo (este documento; 20 de 53 nomes de classe em comum, todos genéricos). A versão com estrutura própria foi ao ar em 01/12 13:19 (`d99bc97`) e foi medida no ar: `index.html` e `pt.html` nas 5 larguras, mais 390 com movimento reduzido, 0 falhas. Esse commit saiu de outra sessão usando este mesmo clone, durante o trabalho; a mensagem dele troca os rótulos (são 208 testes de OpenGL, não "quadros"; 173 é fps, não "shaders"). O texto das páginas está certo.
